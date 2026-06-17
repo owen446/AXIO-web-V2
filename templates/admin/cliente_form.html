@@ -1,0 +1,22 @@
+{% extends 'admin/base.html' %}
+{% block titulo %}{{ accion }} Cliente{% endblock %}
+{% block contenido %}
+<div class="card form-max">
+  <form method="POST">
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" name="nombre" value="{{ item.nombre if item else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" value="{{ item.email if item else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="text" name="telefono" value="{{ item.telefono if item else '' }}">
+    </div>
+    <button type="submit" class="btn btn-success">{{ accion }}</button>
+    <a href="{{ url_for('clientes') }}" class="btn btn-sm" style="background:#eee;color:#333;margin-left:0.5rem">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

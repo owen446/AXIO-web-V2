@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login AXIO</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Segoe UI',sans-serif; min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#667eea,#764ba2);
+    }
+    .card {
+      background:white; border-radius:20px; padding:3rem 2.5rem;
+      width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,0.2);
+      text-align:center;
+    }
+    .logo { font-size:2.5rem; margin-bottom:0.5rem; }
+    h1 { color:#1a1a2e; margin-bottom:0.5rem; }
+    .sub { color:#888; margin-bottom:2rem; font-size:0.95rem; }
+    .form-group { text-align:left; margin-bottom:1.2rem; }
+    .form-group label { display:block; font-weight:600; margin-bottom:0.4rem; color:#333; }
+    .form-group input {
+      width:100%; padding:0.8rem 1rem; border:2px solid #e0e0e0;
+      border-radius:10px; font-size:1rem; transition:border 0.2s;
+    }
+    .form-group input:focus { outline:none; border-color:#667eea; }
+    .btn-login {
+      width:100%; padding:0.9rem; background:linear-gradient(135deg,#667eea,#764ba2);
+      color:white; border:none; border-radius:10px; font-size:1.1rem;
+      font-weight:700; cursor:pointer; transition:opacity 0.2s; margin-top:0.5rem;
+    }
+    .btn-login:hover { opacity:0.9; }
+    .link-web { display:block; margin-top:1rem; color:#667eea; text-decoration:none; font-size:0.9rem; }
+    .alert { background:#f8d7da; color:#721c24; border-radius:8px; padding:0.7rem 1rem; margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">📱</div>
+    <h1>Panel AXIO</h1>
+    <p class="sub">Ingresa para administrar productos, clientes y usuarios.</p>
+
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}<div class="alert">{{ msgs[0] }}</div>{% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Usuario</label>
+        <input type="text" name="usuario" placeholder="admin" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-login">Ingresar</button>
+    </form>
+    <a href="{{ url_for('home') }}" class="link-web">← Volver a la web</a>
+  </div>
+</body>
+</html>

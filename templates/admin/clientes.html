@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block titulo %}Clientes{% endblock %}
+{% block contenido %}
+<div class="mb-3">
+  <a href="{{ url_for('cliente_nuevo') }}" class="btn btn-primary">+ Nuevo cliente</a>
+</div>
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for c in clientes %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>
+          <a href="{{ url_for('cliente_editar', cid=c.id) }}" class="btn btn-warning btn-sm">Editar</a>
+          <a href="{{ url_for('cliente_eliminar', cid=c.id) }}" class="btn btn-danger btn-sm"
+             onclick="return confirm('¿Eliminar cliente?')">Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

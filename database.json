@@ -1,0 +1,60 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "usuario": "admin",
+      "password": "admin123",
+      "rol": "admin"
+    }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Funda Premium - iPhone 17 Pro Max",
+      "descripcion": "Proteccion total con estilo",
+      "precio": "29.99",
+      "estado": "Activo",
+      "imagen": "funda.jpg"
+    },
+    {
+      "id": 2,
+      "nombre": "Cargador Rapido 65W",
+      "descripcion": "Carga tu celular en minutos",
+      "precio": "49.99",
+      "estado": "Activo",
+      "imagen": "cargador.jpg"
+    },
+    {
+      "id": 3,
+      "nombre": "Auriculares Bluetooth",
+      "descripcion": "Sonido premium inalambrico",
+      "precio": "79.99",
+      "estado": "Activo",
+      "imagen": "auriculares.jpg"
+    },
+    {
+      "id": 4,
+      "nombre": "Vidrio Templado 9H",
+      "descripcion": "M\u00e1xima protecci\u00f3n de pantalla",
+      "precio": "19.99",
+      "estado": "Activo",
+      "imagen": "vidrio.jpg"
+    },
+    {
+      "id": 5,
+      "nombre": "Mica de vidrio",
+      "descripcion": "Modelo A55",
+      "precio": "15",
+      "estado": "Activo",
+      "imagen": "producto.jpg"
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "carlos",
+      "email": "egejgiref@gmail.com",
+      "telefono": "794524565"
+    }
+  ]
+}
